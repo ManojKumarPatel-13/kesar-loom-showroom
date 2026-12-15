@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Showroom</title>
+  <meta name="description" content="Browse the collection and reserve on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" data-bind="shopName"></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#collections">Collections</a>
+      <a href="#visit">Visit Us</a>
+      <a class="btn btn-wa btn-sm" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-city" data-bind="city"></p>
+        <h1 data-bind="tagline"></h1>
+        <p class="hero-line" data-bind="valueLine"></p>
+        <a class="btn btn-primary" href="#collections">Browse the collection</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><img id="heroImg" alt="" decoding="async"></div>
+    </section>
+
+    <section id="featured" class="section featured" hidden>
+      <h2>Featured pieces</h2>
+      <div id="featuredRow" class="strip"></div>
+    </section>
+
+    <section id="collections" class="section">
+      <h2>Collections</h2>
+      <div class="controls">
+        <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+        <div class="control-row">
+          <label class="search">
+            <span class="sr">Search by name, code or fabric</span>
+            <input id="search" type="search" placeholder="Search name, code or fabric" autocomplete="off">
+          </label>
+          <label class="toggle">
+            <input id="stockOnly" type="checkbox">
+            <span>In Stock Only</span>
+          </label>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="why" class="section why">
+      <h2>Why shop with us</h2>
+      <div id="whyList" class="why-list"></div>
+    </section>
+
+    <section id="visit" class="section visit">
+      <div class="visit-intro">
+        <h2>Visit the showroom</h2>
+        <p>Book a time for a store visit, a bridal consultation or a bulk order. We will confirm by call or WhatsApp.</p>
+        <p class="visit-addr" data-bind="address"></p>
+        <p class="visit-hours" data-bind="hours"></p>
+        <a class="link-gold" id="mapLink" href="#" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <form id="visitForm" class="form" novalidate>
+        <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" required maxlength="80" autocomplete="name"><small class="err" data-err="name"></small></div>
+        <div class="field"><label for="v-phone">Phone number</label><input id="v-phone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"><small class="err" data-err="phone"></small></div>
+        <div class="field"><label for="v-type">I would like to book</label>
+          <select id="v-type" name="inquiryType" required>
+            <option>Store Visit</option><option>Bridal Consultation</option><option>Bulk Order</option>
+          </select><small class="err" data-err="inquiryType"></small></div>
+        <div class="field"><label for="v-date">Preferred date</label><input id="v-date" name="preferredDate" type="date"><small class="err" data-err="preferredDate"></small></div>
+        <div class="field wide"><label for="v-msg">Message</label><textarea id="v-msg" name="message" rows="3" maxlength="1000" placeholder="Occasion, budget, number of pieces"></textarea></div>
+        <div class="wide"><button class="btn btn-primary" type="submit">Send inquiry</button></div>
+        <p class="form-msg wide" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong data-bind="shopName"></strong><p data-bind="address"></p><p><a id="footMap" href="#" target="_blank" rel="noopener">Get directions</a></p></div>
+    <div><strong>Timings</strong><p data-bind="hours"></p></div>
+    <div><strong>Talk to us</strong><p><a data-wa href="#" target="_blank" rel="noopener" id="footPhone"></a></p></div>
+  </footer>
+
+  <a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+  </a>
+
+  <dialog id="modal" class="modal" aria-labelledby="m-title">
+    <button class="modal-close" id="mClose" aria-label="Close details">&times;</button>
+    <div class="modal-body">
+      <img id="m-img" class="modal-img" alt="">
+      <div class="modal-info">
+        <p class="code" id="m-code"></p>
+        <h3 id="m-title"></h3>
+        <p class="price" id="m-price"></p>
+        <span class="pill-stock" id="m-stock"></span>
+        <p class="fabric" id="m-fabric"></p>
+        <p class="desc" id="m-desc"></p>
+        <div class="sizes-wrap"><p class="label">Available sizes</p><div class="sizes" id="m-sizes" role="radiogroup" aria-label="Size"></div></div>
+        <a class="btn btn-wa" id="m-wa" href="#" target="_blank" rel="noopener">Reserve / Inquire on WhatsApp</a>
+        <details class="hold" id="m-hold">
+          <summary>Request Store Hold</summary>
+          <form id="holdForm" class="form" novalidate>
+            <div class="field"><label for="h-name">Your name</label><input id="h-name" name="name" required maxlength="80" autocomplete="name"><small class="err" data-err="name"></small></div>
+            <div class="field"><label for="h-phone">Phone number</label><input id="h-phone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"><small class="err" data-err="phone"></small></div>
+            <div class="field wide"><label for="h-msg">Note (optional)</label><textarea id="h-msg" name="message" rows="2" maxlength="500"></textarea></div>
+            <div class="wide"><button class="btn btn-primary" type="submit">Hold this item</button></div>
+            <p class="form-msg wide" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+      </div>
+    </div>
+    <div class="related" id="related" hidden>
+      <h4>You may also like</h4>
+      <div class="strip" id="relatedRow"></div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
